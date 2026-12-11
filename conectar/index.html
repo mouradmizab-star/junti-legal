@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://vmeaynhmtmenaphbwyir.supabase.co; base-uri 'none'; form-action 'none'"
+    />
+    <title>Conectar con Junti</title>
+    <style>
+      body { margin: 0; background: #fbf7f1; color: #1c1f23; font: 17px/1.5 system-ui, sans-serif; }
+      header { background: #0f766e; color: #fff; padding: 32px 20px; border-radius: 0 0 28px 28px; }
+      header h1 { margin: 0; font-size: 26px; }
+      main { max-width: 440px; margin: 0 auto; padding: 24px 20px; }
+      [hidden] { display: none !important; }
+      label { display: block; margin: 14px 0 4px; font-weight: 600; }
+      input { box-sizing: border-box; width: 100%; padding: 13px; font: inherit; border: 1px solid #8a8f98; border-radius: 12px; background: #fff; color: inherit; }
+      button { width: 100%; padding: 14px; margin-top: 16px; font: inherit; font-weight: 700; border-radius: 14px; border: 2px solid #0f766e; background: #0f766e; color: #fff; }
+      button.plain { background: #fff; color: #0f766e; }
+      button:disabled { opacity: 0.6; }
+      .error { color: #b3261e; }
+      .box { background: #fff; border: 1px solid #e8e2d6; border-radius: 18px; padding: 4px 18px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <header><h1>Conectar con Junti</h1></header>
+    <main>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <form id="login" hidden>
+        <p>Entra con tu cuenta de Junti.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required />
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <button type="submit">Entrar</button>
+      </form>
+
+      <section id="consent" hidden>
+        <p><strong id="client"></strong> quiere usar Junti en tu nombre.</p>
+        <p>Al aceptar volverás a <strong id="host"></strong>.</p>
+        <div class="box">
+          <p><strong>Podrá:</strong></p>
+          <ul>
+            <li>Ver la lista de la compra y añadir productos.</li>
+            <li>Ver las tareas de los adultos, menos las privadas, y crear nuevas.</li>
+            <li>Ver el nombre del grupo y de sus adultos.</li>
+          </ul>
+          <p><strong>No podrá:</strong> borrar nada, cambiar tu cuenta ni ver ubicaciones, fotos o datos de los menores.</p>
+        </div>
+        <p>Esos datos los recibirá la empresa del agente. Acepta solo si acabas de pedirlo tú.</p>
+        <button id="approve" type="button">Aceptar</button>
+        <button id="deny" type="button" class="plain">No aceptar</button>
+      </section>
+    </main>
+    <script src="connect.js"></script>
+  </body>
+</html>
