@@ -18,7 +18,7 @@
       [hidden] { display: none !important; }
       label { display: block; margin: 14px 0 4px; font-weight: 600; }
       input { box-sizing: border-box; width: 100%; padding: 13px; font: inherit; border: 1px solid #8a8f98; border-radius: 12px; background: #fff; color: inherit; }
-      button { width: 100%; padding: 14px; margin-top: 16px; font: inherit; font-weight: 700; border-radius: 14px; border: 2px solid #0f766e; background: #0f766e; color: #fff; }
+      button, a.button { box-sizing: border-box; display: block; text-align: center; text-decoration: none; width: 100%; padding: 14px; margin-top: 16px; font: inherit; font-weight: 700; border-radius: 14px; border: 2px solid #0f766e; background: #0f766e; color: #fff; }
       button.plain { background: #fff; color: #0f766e; }
       button:disabled { opacity: 0.6; }
       .error { color: #b3261e; }
@@ -54,6 +54,11 @@
         <p>Esos datos los recibirá la empresa del agente. Acepta solo si acabas de pedirlo tú.</p>
         <button id="approve" type="button">Aceptar</button>
         <button id="deny" type="button" class="plain">No aceptar</button>
+      </section>
+
+      <section id="done" hidden>
+        <p><strong>Falta un paso.</strong> Pulsa «Terminar» para volver.</p>
+        <a id="return" class="button">Terminar</a>
       </section>
     </main>
     <script src="connect.js"></script>

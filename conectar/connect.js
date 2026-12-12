@@ -7,7 +7,7 @@
   const id = new URLSearchParams(location.search).get('authorization_id') || '';
   let token = '';
 
-  const show = (name) => ['login', 'consent'].forEach((s) => ($(s).hidden = s !== name));
+  const show = (name) => ['login', 'consent', 'done'].forEach((s) => ($(s).hidden = s !== name));
   const fail = (text) => {
     $('error').textContent = text;
     $('error').hidden = !text;
@@ -34,7 +34,10 @@
     const target = new URL(url);
     const local = ['localhost', '127.0.0.1'].includes(target.hostname);
     if (target.protocol !== 'https:' && !(local && target.protocol === 'http:')) throw new Error();
-    location.assign(target.href);
+    $('return').href = target.href;
+    show('done');
+    // La app de Alexa del iPhone solo recoge el permiso si la persona toca el enlace.
+    if (!/(^|\.)amazon\.(com|co\.jp)$/.test(target.hostname)) location.assign(target.href);
   }
 
   async function run(action, message) {
